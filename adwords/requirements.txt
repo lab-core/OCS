@@ -1,7 +1,7 @@
 numpy
 scipy
 torch
-gurobipy
+gurobipy==13.0.0
 pandas
 matplotlib
 pytest

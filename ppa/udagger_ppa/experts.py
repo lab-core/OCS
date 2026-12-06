@@ -11,10 +11,7 @@ The experts follow the taxonomy of the paper (treatment of uncertainty):
   independently and returning the distribution of their decisions;
 * ``saa``: two-stage stochastic expert with ``K`` scenarios.
 
-The models are built and solved exactly as by ``IO_learning`` in the
-original scripts (``src/Learn_Module.py``, git tag ``ppa``); as there, the
-executed action
-is drawn from the votes of the solved models.
+The executed action is drawn from the votes of the solved models.
 """
 
 from __future__ import annotations
@@ -123,7 +120,7 @@ class Expert(ExpertSpec):
 def _greedy(episode: PPAEpisode, state: dict, n_actions: int) -> Label:
     """Greedy rule; the target is uniform over the eligible physicians.
 
-    The executed action is drawn by the simulator, as in the original study.
+    The executed action is drawn by the simulator.
     """
     action = int(episode.sim.select_physician(state))
     n_phys = n_actions - 1

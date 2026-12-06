@@ -3,8 +3,8 @@
 Modules:
 
 * ``instance``: instance parameters and episode seeds;
-* ``scheduler``: simulator and deterministic MIP (from the original study);
-* ``stochastic``: two-stage stochastic MIP (from the original study);
+* ``scheduler``: simulator and deterministic MIP;
+* ``stochastic``: two-stage stochastic MIP;
 * ``features``: state features of the learned policy;
 * ``experts``: greedy, full-information, deterministic, aggregated and
   two-stage experts;

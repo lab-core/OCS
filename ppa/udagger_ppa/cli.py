@@ -2,8 +2,8 @@
 
 Usage: ``python -m udagger_ppa.cli [options] {hindsight,expert,learn} ...``.
 The sub-commands, options and output files are those of :mod:`udagger.cli`;
-this module only adds the instance options. The defaults are the protocol of
-the original study: 4,000 training episodes, DAgger with 10 episodes per
+this module only adds the instance options. The defaults are the protocol
+used in the study: 4,000 training episodes, DAgger with 10 episodes per
 iteration and a retraining after every iteration, 100 training epochs,
 actions sampled from the learned policy, and expert MIPs stopped at a 2% gap
 or after 30 seconds.

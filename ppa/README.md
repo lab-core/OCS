@@ -35,7 +35,7 @@ is the total cost of an episode, which is minimised.
 | `udagger_ppa/experts.py` | greedy, full-information, deterministic, aggregated, two-stage |
 | `udagger_ppa/problem.py` | the PPA problem and its episodes for `udagger` |
 | `udagger_ppa/cli.py` | the application for the generic command line (`udagger.cli`) |
-| `udagger_ppa/_scheduler.py`, `_stochastic.py` | simulator and MIP classes of the original study (Pyomo + Gurobi) |
+| `udagger_ppa/_scheduler.py`, `_stochastic.py` | simulator and MIP classes (Pyomo + Gurobi) |
 | `make_grid.py` | experiment grids (run with the shared `../slurm/array.sh`) |
 | `make_results.py` | tables and figures (with `udagger.analysis`) |
 | `test_ppa.py` | unit tests |
@@ -89,17 +89,3 @@ Runs resume from their checkpoint when submitted again, so the 7-day jobs
 can also run as 3-day jobs chained with `--dependency=afterany:JOBID`.
 
 Then run `python make_results.py RESULTS_DIR PAPER_DIR`.
-
-## Original code
-
-The scripts of the original study (`src/Learn_Main.py`, `src/NN.py`,
-`src/Learn_Sim.py`, ...) are available at the git tag `ppa`. The simulator and
-MIP classes are reused here unchanged. The features and the expert decisions
-of `udagger_ppa` were checked to be identical to those of the original code
-on the same states and seeds. The hindsight optima of the validation episodes
-are identical as well (mean 1299.2).
-
-## Citation
-
-> P. Gawas, A. Legrain, L.-M. Rousseau. Imitation Learning for Combinatorial
-> Optimisation under Uncertainty (2024).

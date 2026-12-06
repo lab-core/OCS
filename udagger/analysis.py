@@ -272,7 +272,7 @@ def main_table(
     tables = out / "tables"
     (tables / f"{study.prefix}_main.tex").write_text("\n".join(lines) + "\n")
     table = pd.DataFrame(rows)
-    table["metric"] = "regret"  # percent; the original PPA analysis wrote costs
+    table["metric"] = "regret"  # percent; costs are reported directly elsewhere
     table.to_csv(tables / f"{study.prefix}_main.csv", index=False)
     return table
 

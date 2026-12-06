@@ -1,11 +1,10 @@
-"""Regression test: results identical to the code before the udagger refactor.
+"""Regression test: results stay identical to a fixed set of reference values.
 
-The reference values were produced by the AdWords code before the learning
-code was moved to the ``udagger`` package, with the options below. The same
-commands must give the same per-episode test revenues, for both action rules
-of the learned policy, for the hindsight optimum and for an expert used
-online. The values depend on PyTorch and Gurobi giving the same
-floating-point results; they were recorded on macOS (arm64).
+The reference values were produced with the options below. The same commands
+must give the same per-episode test revenues, for both action rules of the
+learned policy, for the hindsight optimum and for an expert used online. The
+values depend on PyTorch and Gurobi giving the same floating-point results;
+they were recorded on macOS (arm64).
 """
 
 from __future__ import annotations
@@ -63,7 +62,7 @@ def test_hindsight_and_expert(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize(("expert", "mode"), list(REFERENCE))
 def test_learning_runs(tmp_path: Path, expert: str, mode: str) -> None:
-    """Learned policies give the same test revenues as before the refactor."""
+    """Learned policies give the same test revenues as the fixed reference."""
     args = ["--out", str(tmp_path), *COMMON, "learn", "--expert", *expert.split()]
     main(APP, "", [*args, "--mode", mode, *LEARN])
     (run,) = [p for p in tmp_path.iterdir() if p.is_dir()]

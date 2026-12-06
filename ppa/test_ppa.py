@@ -1,9 +1,8 @@
 """Tests of the physician-to-patient example (need Pyomo and Gurobi).
 
-The features and the expert decisions of ``udagger_ppa`` were checked to be
-identical to those of ``IO_learning`` in the original scripts (git tag
-``ppa``) on the same states and seeds, for the full-information,
-deterministic, aggregated and two-stage experts.
+The features and the expert decisions of ``udagger_ppa`` are checked on the
+same states and seeds, for the full-information, deterministic, aggregated
+and two-stage experts.
 """
 
 from __future__ import annotations

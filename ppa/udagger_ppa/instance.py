@@ -1,9 +1,8 @@
 """Instance parameters, episode seeds and arguments of the PPA models.
 
-The defaults are those of the original study (``src/utility.py``, tag ``ppa``): 4
-physicians with 20 appointments, N(25, 5) priority-1 and N(75, 12)
-priority-2 requests, rejection costs 200 and 50, and a non-preferred
-assignment penalty of 10% of the rejection cost.
+The defaults are 4 physicians with 20 appointments, N(25, 5) priority-1 and
+N(75, 12) priority-2 requests, rejection costs 200 and 50, and a
+non-preferred assignment penalty of 10% of the rejection cost.
 """
 
 from __future__ import annotations
@@ -13,7 +12,7 @@ import shutil
 import tempfile
 from dataclasses import dataclass
 
-# Episode seeds, as in the original evaluation: test 5001 + n, validation
+# Episode seeds, for the evaluation protocol: test 5001 + n, validation
 # 6001 + n; training episodes of replicate r are 10**6 * (r + 1) + i.
 TEST_SEED = 5001
 VALID_SEED = 6001
@@ -34,7 +33,7 @@ class Instance:
         n_phys: Number of physicians.
         n_slots: Number of slots (session length = slots x 30 minutes).
         cap_per_phys: Maximum number of appointments per physician.
-        var: High-variance duration setting of the original generator.
+        var: High-variance duration setting of the instance generator.
         k_min: Minimum number of eligible physicians per patient.
         k_max: Maximum number of eligible physicians per patient.
         physician_weights: Draw eligibility from Dirichlet preferences.
@@ -69,7 +68,7 @@ class Instance:
 
 
 def _tmp_dir() -> str:
-    """Folder for the files the original classes write (one per process)."""
+    """Folder for the files the scheduler classes write (one per process)."""
     if not _TMP:
         _TMP.append(tempfile.mkdtemp(prefix="ppa_"))
         atexit.register(shutil.rmtree, _TMP[0], ignore_errors=True)

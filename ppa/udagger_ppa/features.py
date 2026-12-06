@@ -1,4 +1,4 @@
-"""State features of the PPA policy (as ``IO_learning`` of the original study)."""
+"""State features of the PPA policy."""
 
 from __future__ import annotations
 

@@ -21,7 +21,7 @@ class PPAEpisode:
 
     Args:
         sim: Simulator of the current process.
-        seed: Episode seed (as ``Learn_Sim.py``: ``set_seed(seed)``).
+        seed: Episode seed (passed to ``AppointmentScheduler.set_seed``).
     """
 
     def __init__(self, sim: AppointmentScheduler, seed: int) -> None:

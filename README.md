@@ -31,8 +31,7 @@ Both examples have exactly the same structure:
 
 Run an example with `python -m udagger_<app>.cli {hindsight,expert,learn}`;
 the options and output files are the same. `adwords/calibrate.py` is the
-calibration of the AdWords instance. The original scripts of the physician
-study are available at the git tag `ppa`.
+calibration of the AdWords instance.
 
 ## The `udagger` package
 
