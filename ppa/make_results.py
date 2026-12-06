@@ -79,8 +79,13 @@ STUDY = Study(
         (("det", "oneshot"), ("det", "dagger")),
         (("agg30", "oneshot"), ("agg30", "dagger")),
         (("saa30", "oneshot"), ("saa30", "dagger")),
+        (("saa30", "dagger"), ("saa5", "oneshot")),
     ),
     curve_experts=("full", "det", "agg30", "saa5", "saa15", "saa30"),
+    replicates=3,
+    # As for AdWords, the DAgger runs of the myopic expert use 1,000 episodes
+    # (its labels cost nothing and its best policy is found early).
+    dagger_tags={"greedy": "_ep1000"},
 )
 
 

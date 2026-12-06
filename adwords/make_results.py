@@ -70,29 +70,6 @@ COLORS = {
     "saa15": "#5fb85a",
     "saa30": "#1b7a2e",
 }
-# Physician study on its test episodes (original runs, DAgger policy chosen on
-# validation); used when tables/ppa_main.csv is absent.
-PPA_ONESHOT = {
-    "full": 2198.7,
-    "det": 2023.1,
-    "agg5": 1988.7,
-    "agg15": 1990.6,
-    "agg30": 1991.9,
-    "saa5": 1802.2,
-    "saa15": 1734.8,
-    "saa30": 1721.0,
-}
-PPA_DAGGER = {
-    "full": 1998.8,
-    "det": 1997.5,
-    "agg5": 1986.0,
-    "agg15": 1978.3,
-    "agg30": 1979.5,
-    "saa5": 1794.2,
-    "saa15": 1733.0,
-    "saa30": 1716.6,
-}
-PPA_ONLINE = {"greedy": 3437.3, "full": 1331.1, "saa30": 1691.0}
 # Protocol of the physician study: experts stopped at a 2% MIP gap, and the
 # two-stage baseline with 30 scenarios solved to a 0.2% gap.
 BASE_GAP = 0.02
@@ -202,62 +179,8 @@ def std_table(results: Path, out: Path) -> pd.DataFrame | None:
     return df
 
 
-def fig_teacher(table: pd.DataFrame, out: Path) -> None:
-    """Plot learned-policy quality per expert for both problems."""
-    fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.0))
-    ax = axes[0]
-    ppa_oneshot, ppa_dagger, ppa_online = PPA_ONESHOT, PPA_DAGGER, PPA_ONLINE
-    regret_units = False
-    ppa_csv = out / "tables" / "ppa_main.csv"
-    if ppa_csv.exists():
-        # Physician study: costs (original analysis) or regrets in %
-        # (ppa/analysis, column metric = "regret").
-        ppa = pd.read_csv(ppa_csv).set_index("expert")
-        regret_units = "metric" in ppa and (ppa["metric"] == "regret").all()
-        ppa_oneshot = ppa["oneshot"].dropna().to_dict()
-        ppa_dagger = ppa["dagger"].dropna().to_dict()
-        ppa_online = ppa["online"].dropna().to_dict()
-        if regret_units:
-            ppa_online["full"] = 0.0  # the hindsight optimum has no regret
-    names = [n for n in EXPERT_ORDER if n in ppa_oneshot and n in ppa_dagger]
-    x = np.arange(len(names))
-    ax.bar(
-        x - 0.2, [ppa_oneshot[n] for n in names], 0.4, color="#bdbdbd", label="one-shot"
-    )
-    ax.bar(
-        x + 0.2,
-        [ppa_dagger[n] for n in names],
-        0.4,
-        color=[COLORS[n] for n in names],
-        label="DAgger",
-    )
-    offset = 0.3 if regret_units else 15.0  # label above its line
-    for key, style, text in (
-        ("full", ":", "hindsight"),
-        # The baseline of the paper: two-stage expert at a 0.2% gap.
-        ("saa30", "--", "2S-30 online"),
-    ):
-        if key in ppa_online:
-            ax.axhline(ppa_online[key], color=COLORS[key], ls=style, lw=1)
-            ax.text(
-                len(names) - 0.5,
-                ppa_online[key] + offset,
-                text,
-                ha="right",
-                fontsize=7,
-            )
-    ax.set_xticks(x, [SHORT[n] for n in names], fontsize=8)
-    if regret_units:
-        ax.set_ylabel("regret w.r.t. hindsight (%)", fontsize=8)
-    else:
-        low = min([*ppa_online.values(), *ppa_dagger.values()])
-        ax.set_ylim(0.9 * low, 1.05 * max(ppa_oneshot.values()))
-        ax.set_ylabel("average cost (lower is better)", fontsize=8)
-    ax.set_title("(a) PPA: learned policies", fontsize=9)
-    ax.legend(fontsize=7, loc="upper right", frameon=False)
-
-    ax = axes[1]
-    tab = table.set_index("expert")
+def _teacher_panel(ax: plt.Axes, tab: pd.DataFrame, title: str) -> None:
+    """Bars of one-shot and DAgger regret per expert, ticks for the expert."""
     names = [n for n in EXPERT_ORDER if n in tab.index]
     x = np.arange(len(names))
     ax.bar(x - 0.2, tab.loc[names, "oneshot"], 0.4, color="#bdbdbd", label="one-shot")
@@ -279,8 +202,25 @@ def fig_teacher(table: pd.DataFrame, out: Path) -> None:
     )
     ax.set_xticks(x, [SHORT[n] for n in names], fontsize=7, rotation=35)
     ax.set_ylabel("regret w.r.t. hindsight (%)", fontsize=8)
-    ax.set_title("(b) AdWords: learned policies", fontsize=9)
+    ax.set_title(title, fontsize=9)
     ax.legend(fontsize=7, loc="upper right", frameon=False)
+
+
+def fig_teacher(table: pd.DataFrame, out: Path) -> None:
+    """Plot learned-policy quality per expert for both problems.
+
+    The PPA panel reads ``tables/ppa_main.csv`` (written by
+    ``ppa/make_results.py``, to run first). Its myopic expert (about 195%
+    regret) is left out so that the other experts stay readable.
+    """
+    fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.0))
+    ppa_csv = out / "tables" / "ppa_main.csv"
+    if ppa_csv.exists():
+        ppa = pd.read_csv(ppa_csv).set_index("expert").drop("greedy", errors="ignore")
+        _teacher_panel(axes[0], ppa, "(a) PPA: learned policies")
+    else:
+        axes[0].set_axis_off()
+    _teacher_panel(axes[1], table.set_index("expert"), "(b) AdWords: learned policies")
     for a in axes:
         a.tick_params(labelsize=7)
         a.spines[["top", "right"]].set_visible(False)
