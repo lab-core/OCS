@@ -3,6 +3,6 @@ scipy
 pandas
 torch
 pyomo
-gurobipy
+gurobipy==13.0.0
 matplotlib
 pytest

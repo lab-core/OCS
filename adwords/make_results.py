@@ -70,8 +70,8 @@ COLORS = {
     "saa15": "#5fb85a",
     "saa30": "#1b7a2e",
 }
-# Physician study on its test episodes (original runs, DAgger policy chosen on
-# validation); used when tables/ppa_main.csv is absent.
+# Physician study on its test episodes (DAgger policy chosen on validation);
+# used when tables/ppa_main.csv is absent.
 PPA_ONESHOT = {
     "full": 2198.7,
     "det": 2023.1,
@@ -210,7 +210,7 @@ def fig_teacher(table: pd.DataFrame, out: Path) -> None:
     regret_units = False
     ppa_csv = out / "tables" / "ppa_main.csv"
     if ppa_csv.exists():
-        # Physician study: costs (original analysis) or regrets in %
+        # Physician study: costs or regrets in %
         # (ppa/analysis, column metric = "regret").
         ppa = pd.read_csv(ppa_csv).set_index("expert")
         regret_units = "metric" in ppa and (ppa["metric"] == "regret").all()

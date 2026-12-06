@@ -1,8 +1,8 @@
 """Optimisation models of the physician-to-patient assignment.
 
-The two-stage stochastic model ``SAppointmentScheduler`` comes from the
-original study (``_stochastic.py``); the deterministic model is part of the
-simulator class (``simulator.AppointmentScheduler``).
+The two-stage stochastic model is ``SAppointmentScheduler`` (``_stochastic.py``);
+the deterministic model is part of the simulator class
+(``simulator.AppointmentScheduler``).
 """
 
 from __future__ import annotations

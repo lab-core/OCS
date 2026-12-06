@@ -36,7 +36,7 @@ queries of each type, so every MIP expert solves a compact type-count model
 | `make_grid.py` | experiment grids (run with the shared `../slurm/array.sh`) |
 | `make_results.py` | tables and figures of the paper (with `udagger.analysis`) |
 | `calibrate.py` | calibration of the budget tightness |
-| `test_adwords.py`, `test_regression.py` | unit tests and a regression test against the pre-refactor results |
+| `test_adwords.py`, `test_regression.py` | unit tests and a regression test against fixed reference results |
 
 ## Installation
 

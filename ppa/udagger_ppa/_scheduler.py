@@ -1,8 +1,4 @@
-"""Simulator and deterministic MIP of the physician-to-patient assignment.
-
-From ``src/OCS.py`` of the original study (git tag ``ppa``); only the command-line demo
-and the memory tracker were removed.
-"""
+"""Simulator and deterministic MIP of the physician-to-patient assignment."""
 
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
@@ -296,7 +292,7 @@ class AppointmentScheduler:
         a, b = (3.0, 1.0) if prio == 1 else (1.0, 1.0)
 
         if score_lower <= 0.0:
-            # original path — unchanged
+            # default path (untruncated score)
             score = float(self.rank_generator.beta(a, b))
         else:
             # truncated Beta: sample conditioned on score > score_lower
@@ -414,11 +410,11 @@ class AppointmentScheduler:
 
             # Baseline vectors for unified rules
             base_work = [0.0] * self.P
-            # Capacity: use original per-phys cap or disable if None
+            # Capacity: use the configured per-phys cap or disable if None
             cap_limit = (
                 [self.cap_per_phys] * self.P if self.cap_per_phys is not None else None
             )
-            # Release: use original Rmax or disable if None
+            # Release: use the configured Rmax or disable if None
             release_limit = int(self.Rmax) if self.Rmax is not None else None
 
         else:
@@ -965,7 +961,7 @@ class AppointmentScheduler:
             w = csv.writer(f)
             w.writerow(["n", "p", "A_np", "Y_np", "E_np"])
 
-            # Detect if any patient in cohort uses legacy slot-level A[(p,i)]
+            # Detect if any patient in cohort uses a slot-level A[(p,i)] format
             def has_slot_A(pat) -> bool:
                 A = getattr(pat, "A", None)
                 return isinstance(A, dict) and any(

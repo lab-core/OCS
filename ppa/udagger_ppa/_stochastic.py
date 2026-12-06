@@ -1,8 +1,4 @@
-"""Two-stage stochastic MIP of the physician-to-patient assignment.
-
-From ``src/SOCS.py`` of the original study (git tag ``ppa``); only the command-line demo
-and the memory tracker were removed.
-"""
+"""Two-stage stochastic MIP of the physician-to-patient assignment."""
 
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
@@ -172,7 +168,7 @@ class SAppointmentScheduler:
         Notes
         -----
         - Requires each scenario to have `patients` populated.
-        - Handles legacy slot-level A[(p,i)] by collapsing max over slots.
+        - Handles a slot-level A[(p,i)] format by collapsing max over slots.
         - Uses P/I from each scenario (can vary across scenarios).
 
         Returns
