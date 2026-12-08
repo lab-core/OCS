@@ -157,7 +157,7 @@ class AppointmentScheduler:
         self.phys_generator = np.random.default_rng(streams[1])
         self.show_generator = np.random.default_rng(streams[2])
         self.rank_generator = np.random.default_rng(streams[3])  # arrival order score
-        # self.jitter_generator = np.random.default_rng(streams[4])   # tie-break jitter
+        self.jitter_generator = np.random.default_rng(streams[4])  # tie-break jitter
         self.rejection_generator = np.random.default_rng(streams[5])  # acceptability A
         # Reserved / presently unused but preserved for API symmetry:
         self.slot_generator = np.random.default_rng(streams[6])
@@ -239,7 +239,9 @@ class AppointmentScheduler:
         taste = self.eligibile_phys_generator.dirichlet(
             alpha
         )  # patient taste over phys
-        taste = taste + 1e-9 * np.random.standard_normal(self.P)  # tie-break noise
+        # Tie-break noise from a dedicated seeded stream, so that episodes are
+        # reproducible and the other streams are unaffected.
+        taste = taste + 1e-9 * self.jitter_generator.standard_normal(self.P)
 
         # Top-K eligible
         top_idx = np.argsort(taste)[-K:]
